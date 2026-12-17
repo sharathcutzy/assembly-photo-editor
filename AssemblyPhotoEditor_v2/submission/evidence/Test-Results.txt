@@ -1,0 +1,64 @@
+ASSEMBLY PHOTO EDITOR — VERSION 2 TEST EVIDENCE
+8 December 2026 | Windows x64, OS build 26300
+GCC 15.2.0 / NASM 3.02 / SDL2 2.32.10
+
+Core checks from build.ps1 -Test, including all 20 version 1 checks
+PASS  Reject editing and saving before an image is open
+PASS  Open 3 x 2 BMP with expected RGB order and row orientation
+PASS  Odd-width input exercises row padding
+PASS  Invert every channel on both rows
+PASS  Grayscale averages RGB and truncates the remainder
+PASS  Positive brightness clips at 255
+PASS  Negative brightness clips at 0
+PASS  Double contrast clips and preserves midpoint 128
+PASS  Contrast at 100 percent preserves all fixture pixels
+PASS  Zero contrast maps every channel to 128
+PASS  Two inversion passes restore every fixture pixel
+PASS  Reject invalid settings without changing the image
+PASS  Grayscale then brightness apply in order to the working image
+PASS  Export edited file and reopen with exact expected pixels
+PASS  Reopening the original file restores its pixels and starts a new session
+PASS  Invalid BMP leaves the active edit intact
+PASS  Failed save leaves the active edit usable
+PASS  Reset restores original pixels and clears the edit count
+PASS  Brightness matches C for all 256 values at all 511 offsets
+PASS  Contrast matches C for all 256 values at all 201 factors
+PASS  Sepia integer matrix matches independent RGB output
+PASS  Threshold at 0 yields white
+PASS  Threshold equality maps to white
+PASS  Threshold at 255 yields black for non-white pixels
+PASS  Zero saturation equals grayscale
+PASS  Saturation at 100 percent preserves the image
+PASS  Double saturation matches C and clamps
+PASS  One bit of posterization produces two channel levels
+PASS  Three bits of posterization produce eight levels
+PASS  Eight-bit posterization is the identity
+PASS  Counterclockwise rotation preserves all pixels at the correct coordinates
+PASS  Clockwise rotation swaps dimensions and preserves pixel order
+PASS  Horizontal flip reflects each row
+PASS  Vertical flip reflects row order
+PASS  Center crop selects the intended pixel from an asymmetric image
+PASS  Nearest-neighbor resize preserves the source pixel blocks
+PASS  Undo and redo restore pixels, dimensions and dirty state
+PASS  Undo returns directly to the saved revision
+PASS  Applying a new edit after undo discards the redo branch
+PASS  Reset is reversible even after a dimension change
+PASS  Invalid geometry leaves history and pixels available
+PASS  Bounded history evicts old edits while preserving original pixels
+PASS  Opening a new image clears edit history
+43 passed, 0 failed
+
+Isolated Windows release checks
+PASS  The standalone app ran from a fresh directory with system-only PATH
+PASS  Baseline grayscale and brightness +35 export matched all 401,301 reference pixels
+PASS  Advanced sepia, saturation 140%, horizontal flip and resize 75% completed
+PASS  Undo and redo restored the correct dimensions around the resize
+PASS  Advanced BMP export matched all 225,976 pixels at 601 x 376
+PASS  Captured the comparison wipe, histogram and pixel readout
+
+The automated run supplies file paths directly. The Windows file picker is a separate manual check.
+
+AssemblyPhotoEditor.exe SHA-256
+f108d2ab30e185dcbd9013b1986bd95e9fa54d7fa955c417f7ef6dc5cfb28e2f
+SDL2.dll SHA-256
+53e8fa7e9ed43c30bd650c39396f0d9d2067d2fff0b926c9433b75202592e4aa

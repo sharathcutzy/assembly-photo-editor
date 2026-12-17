@@ -1,0 +1,12 @@
+# Local runtime files, previews and caches
+/build/teacher-demo/
+/build/el-poster/
+/build/project-sheet/rendered/
+__pycache__/
+*.py[cod]
+*.class
+~$*
+Thumbs.db
+.DS_Store
+.env
+.env.*

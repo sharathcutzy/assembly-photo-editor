@@ -1,0 +1,27 @@
+PASS  Effects and presets reject an unopened image
+PASS  Create asymmetric odd-width effect fixture
+PASS  Full image Box blur matches fixed pixels with one undo and redo
+PASS  Selected Box blur matches fixed pixels with one undo and redo
+PASS  Full image Sharpen matches fixed pixels with one undo and redo
+PASS  Selected Sharpen matches fixed pixels with one undo and redo
+PASS  Full image Edges matches fixed pixels with one undo and redo
+PASS  Selected Edges matches fixed pixels with one undo and redo
+PASS  Full image Emboss matches fixed pixels with one undo and redo
+PASS  Selected Emboss matches fixed pixels with one undo and redo
+PASS  Full image Auto contrast matches fixed pixels with one undo and redo
+PASS  Selected Auto contrast matches fixed pixels with one undo and redo
+PASS  Full image Vintage matches fixed pixels with one undo and redo
+PASS  Selected Vintage matches fixed pixels with one undo and redo
+PASS  Full image Mono matches fixed pixels with one undo and redo
+PASS  Selected Mono matches fixed pixels with one undo and redo
+PASS  Full image Vivid matches fixed pixels with one undo and redo
+PASS  Selected Vivid matches fixed pixels with one undo and redo
+PASS  Invalid effect and preset preserve pixels, history and selection
+PASS  Auto contrast preserves a constant channel and normalizes each other channel independently
+PASS  Effect 0 handles a 1 x 1 image with clamped borders
+PASS  Effect 1 handles a 1 x 1 image with clamped borders
+PASS  Effect 2 handles a 1 x 1 image with clamped borders
+PASS  Effect 3 handles a 1 x 1 image with clamped borders
+PASS  Effect 4 handles a 1 x 1 image with clamped borders
+
+25 effect checks passed, 0 failed

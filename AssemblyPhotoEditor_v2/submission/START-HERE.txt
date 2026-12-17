@@ -1,0 +1,22 @@
+ASSEMBLY PHOTO EDITOR — VERSION 2
+RV College of Engineering | CS234AI experiential learning
+
+1. Extract the ZIP and run app\AssemblyPhotoEditor.exe on 64-bit Windows.
+2. Open app\Mountain-Lake.bmp. In Filters, select Sepia and apply it.
+3. Select Saturation, set it to 140%, and apply it.
+4. In Transform, apply Flip horizontal, then apply Resize at 75%.
+5. Use Undo and Redo to show how the original dimensions and the new
+   dimensions are restored. In View, try Comparison wipe and drag its divider.
+6. Hover over a rendered pixel to inspect its RGB values. Save to a new BMP.
+
+The original grayscale, invert, brightness, contrast, side-by-side preview
+and BMP export still work. The Reset edits action can now be undone.
+
+The app folder holds the Windows executable, SDL2 runtime, sample BMP and
+SDL2 license. Keep the DLL next to the executable.
+
+The source folder contains the C and NASM files, build scripts and automated
+tests. See source\README.md for build and test instructions.
+
+The course folder contains the original approved abstract, updated report
+and PowerPoint, and test evidence for the baseline and advanced demo flows.

@@ -1,0 +1,16 @@
+ASSEMBLY PHOTO EDITOR v3
+RV College of Engineering | CS234AI
+
+Extract the entire ZIP to a folder on a 64-bit Windows computer.
+Open app\AssemblyPhotoEditor.exe. Keep SDL2.dll beside it.
+
+1. Open app\Mountain-Lake.bmp.
+2. Click Select area and drag a rectangle across the lake in the edited pane.
+3. Choose Sepia and click Filter selected area. The sky outside the box keeps its color.
+4. Choose Brightness, move the slider, then click Filter selected area again.
+5. Click Crop selection. Undo restores the full scene and its rectangle.
+6. Click Redo to get the crop back. Save BMP under a new name.
+
+Clear selection returns filters to the whole image. Source includes the build scripts,
+tests and README. The course folder contains the abstract, report, slides,
+verified exports, editor screenshots and test results.

@@ -1,0 +1,45 @@
+
+25 effect checks passed, 0 failed
+PASS  Grayscale followed by brightness +35 matched all 401,301 exported pixels
+PASS  Saved SDL preview frame at 1240 x 750
+PASS  Advanced export matched all 225,976 pixels at 601 x 376
+PASS  Captured comparison wipe, histogram and pixel inspector from the editor
+PASS  Selected sepia and brightness matched all 401,301 image pixels
+PASS  Exact off-center crop matched all 93,412 pixels at 484 x 193
+PASS  Vintage, selected blur, sharpen, auto contrast and Vivid matched all 401,301 pixels
+PASS  V4 crop matched all 93,412 pixels with undo and redo
+PASS  All four earlier BMP exports match their v2 and v3 release hashes
+PASS  All four release workflows ran with a Windows system-only PATH
+PASS  Grayscale followed by brightness +35 matched all 401,301 exported pixels
+PASS  Saved SDL preview frame at 1240 x 750
+PASS  Advanced export matched all 225,976 pixels at 601 x 376
+PASS  Captured comparison wipe, histogram and pixel inspector from the editor
+PASS  Selected sepia and brightness matched all 401,301 image pixels
+PASS  Exact off-center crop matched all 93,412 pixels at 484 x 193
+PASS  Vintage, selected blur, sharpen, auto contrast and Vivid matched all 401,301 pixels
+PASS  V4 crop matched all 93,412 pixels with undo and redo
+PASS  All four earlier BMP exports match their v2 and v3 release hashes
+PASS  All four release workflows ran with a Windows system-only PATH
+Logisim-evolution v5.1.0
+https://github.com/logisim-evolution/
+main/c3bffb41 (2026-11-26T17:27:31+0100)
+OpenJDK 64-Bit Server VM v21.0.13.1 (Eclipse Adoptium)
+
+JAR SHA-256 1f5916bebb792600236127d8de3470ef5fbb1a58b669843e63f4b52a16df48f5
+
+PASS  4,870 RGB test vectors matched all inversion and grayscale outputs
+PASS  BMP input loaded into three ROMs and simulated over 4,096 addresses
+PASS  All 2,560 inverted pixels matched independent byte inversion
+PASS  All 2,560 grayscale pixels matched integer RGB mean
+PASS  Both 64 x 40 BMP exports reopened with exact simulated pixels
+
+PASS  Extracted source builds and all 85 core checks pass.
+PASS  Packaged and rebuilt executables reproduce all six included BMP exports.
+PASS  Packaged Logisim circuits reproduce their vector results and both BMP exports.
+PASS  All 126 v2 and v3 checksums match.
+Verified distribution at C:\Users\CHAITA~1\AppData\Local\Temp\adldel-v4-distribution-4d2ed20007204240aa6aa6b11004f6c5
+
+Algorithm : SHA256
+Hash      : 483F1B7881C103FD7C0B2B07FDA40D0E569B53C9B08E3DCE898EBBBE67AD8EF3
+Path      : D:\adldel\Assembly_Photo_Editor_v4_Submission.zip
+

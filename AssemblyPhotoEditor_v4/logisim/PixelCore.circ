@@ -1,0 +1,221 @@
+<?xml version='1.0' encoding='utf-8'?>
+<project source="5.1.0" version="1.0">
+  <lib desc="#Wiring" name="0" />
+  <lib desc="#Gates" name="1" />
+  <lib desc="#Plexers" name="2" />
+  <lib desc="#Arithmetic" name="3" />
+  <lib desc="#Memory" name="4" />
+  <lib desc="#I/O" name="5" />
+  <lib desc="#Base" name="6" />
+  <main name="PixelCore" />
+  <circuit name="PixelCore">
+    <comp lib="0" name="Pin" loc="(100,100)">
+      <a name="label" val="R" />
+      <a name="width" val="8" />
+      <a name="output" val="false" />
+      <a name="facing" val="east" />
+      <a name="labelloc" val="north" />
+    </comp>
+    <comp lib="0" name="Tunnel" loc="(140,100)">
+      <a name="label" val="R" />
+      <a name="width" val="8" />
+    </comp>
+    <wire from="(140,100)" to="(100,100)" />
+    <comp lib="1" name="NOT Gate" loc="(300,100)">
+      <a name="width" val="8" />
+      <a name="size" val="30" />
+    </comp>
+    <comp lib="0" name="Tunnel" loc="(240,100)">
+      <a name="label" val="R" />
+      <a name="width" val="8" />
+    </comp>
+    <wire from="(240,100)" to="(270,100)" />
+    <comp lib="0" name="Pin" loc="(360,100)">
+      <a name="label" val="InvR" />
+      <a name="width" val="8" />
+      <a name="output" val="true" />
+      <a name="facing" val="west" />
+      <a name="labelloc" val="north" />
+    </comp>
+    <wire from="(300,100)" to="(360,100)" />
+    <comp lib="0" name="Bit Extender" loc="(500,100)">
+      <a name="in_width" val="8" />
+      <a name="out_width" val="10" />
+      <a name="type" val="zero" />
+    </comp>
+    <comp lib="0" name="Tunnel" loc="(430,100)">
+      <a name="label" val="R" />
+      <a name="width" val="8" />
+    </comp>
+    <wire from="(430,100)" to="(460,100)" />
+    <comp lib="0" name="Tunnel" loc="(540,100)">
+      <a name="label" val="R10" />
+      <a name="width" val="10" />
+    </comp>
+    <wire from="(540,100)" to="(500,100)" />
+    <comp lib="0" name="Pin" loc="(100,200)">
+      <a name="label" val="G" />
+      <a name="width" val="8" />
+      <a name="output" val="false" />
+      <a name="facing" val="east" />
+      <a name="labelloc" val="north" />
+    </comp>
+    <comp lib="0" name="Tunnel" loc="(140,200)">
+      <a name="label" val="G" />
+      <a name="width" val="8" />
+    </comp>
+    <wire from="(140,200)" to="(100,200)" />
+    <comp lib="1" name="NOT Gate" loc="(300,200)">
+      <a name="width" val="8" />
+      <a name="size" val="30" />
+    </comp>
+    <comp lib="0" name="Tunnel" loc="(240,200)">
+      <a name="label" val="G" />
+      <a name="width" val="8" />
+    </comp>
+    <wire from="(240,200)" to="(270,200)" />
+    <comp lib="0" name="Pin" loc="(360,200)">
+      <a name="label" val="InvG" />
+      <a name="width" val="8" />
+      <a name="output" val="true" />
+      <a name="facing" val="west" />
+      <a name="labelloc" val="north" />
+    </comp>
+    <wire from="(300,200)" to="(360,200)" />
+    <comp lib="0" name="Bit Extender" loc="(500,200)">
+      <a name="in_width" val="8" />
+      <a name="out_width" val="10" />
+      <a name="type" val="zero" />
+    </comp>
+    <comp lib="0" name="Tunnel" loc="(430,200)">
+      <a name="label" val="G" />
+      <a name="width" val="8" />
+    </comp>
+    <wire from="(430,200)" to="(460,200)" />
+    <comp lib="0" name="Tunnel" loc="(540,200)">
+      <a name="label" val="G10" />
+      <a name="width" val="10" />
+    </comp>
+    <wire from="(540,200)" to="(500,200)" />
+    <comp lib="0" name="Pin" loc="(100,300)">
+      <a name="label" val="B" />
+      <a name="width" val="8" />
+      <a name="output" val="false" />
+      <a name="facing" val="east" />
+      <a name="labelloc" val="north" />
+    </comp>
+    <comp lib="0" name="Tunnel" loc="(140,300)">
+      <a name="label" val="B" />
+      <a name="width" val="8" />
+    </comp>
+    <wire from="(140,300)" to="(100,300)" />
+    <comp lib="1" name="NOT Gate" loc="(300,300)">
+      <a name="width" val="8" />
+      <a name="size" val="30" />
+    </comp>
+    <comp lib="0" name="Tunnel" loc="(240,300)">
+      <a name="label" val="B" />
+      <a name="width" val="8" />
+    </comp>
+    <wire from="(240,300)" to="(270,300)" />
+    <comp lib="0" name="Pin" loc="(360,300)">
+      <a name="label" val="InvB" />
+      <a name="width" val="8" />
+      <a name="output" val="true" />
+      <a name="facing" val="west" />
+      <a name="labelloc" val="north" />
+    </comp>
+    <wire from="(300,300)" to="(360,300)" />
+    <comp lib="0" name="Bit Extender" loc="(500,300)">
+      <a name="in_width" val="8" />
+      <a name="out_width" val="10" />
+      <a name="type" val="zero" />
+    </comp>
+    <comp lib="0" name="Tunnel" loc="(430,300)">
+      <a name="label" val="B" />
+      <a name="width" val="8" />
+    </comp>
+    <wire from="(430,300)" to="(460,300)" />
+    <comp lib="0" name="Tunnel" loc="(540,300)">
+      <a name="label" val="B10" />
+      <a name="width" val="10" />
+    </comp>
+    <wire from="(540,300)" to="(500,300)" />
+    <comp lib="3" name="Adder" loc="(670,160)">
+      <a name="width" val="10" />
+    </comp>
+    <comp lib="0" name="Tunnel" loc="(600,150)">
+      <a name="label" val="R10" />
+      <a name="width" val="10" />
+    </comp>
+    <wire from="(600,150)" to="(630,150)" />
+    <comp lib="0" name="Tunnel" loc="(600,170)">
+      <a name="label" val="G10" />
+      <a name="width" val="10" />
+    </comp>
+    <wire from="(600,170)" to="(630,170)" />
+    <comp lib="0" name="Tunnel" loc="(710,160)">
+      <a name="label" val="RG10" />
+      <a name="width" val="10" />
+    </comp>
+    <wire from="(710,160)" to="(670,160)" />
+    <comp lib="3" name="Adder" loc="(830,200)">
+      <a name="width" val="10" />
+    </comp>
+    <comp lib="0" name="Tunnel" loc="(760,190)">
+      <a name="label" val="RG10" />
+      <a name="width" val="10" />
+    </comp>
+    <wire from="(760,190)" to="(790,190)" />
+    <comp lib="0" name="Tunnel" loc="(760,210)">
+      <a name="label" val="B10" />
+      <a name="width" val="10" />
+    </comp>
+    <wire from="(760,210)" to="(790,210)" />
+    <comp lib="0" name="Tunnel" loc="(870,200)">
+      <a name="label" val="Sum10" />
+      <a name="width" val="10" />
+    </comp>
+    <wire from="(870,200)" to="(830,200)" />
+    <comp lib="3" name="Divider" loc="(1010,200)">
+      <a name="width" val="10" />
+    </comp>
+    <comp lib="0" name="Tunnel" loc="(940,190)">
+      <a name="label" val="Sum10" />
+      <a name="width" val="10" />
+    </comp>
+    <wire from="(940,190)" to="(970,190)" />
+    <comp lib="0" name="Constant" loc="(940,210)">
+      <a name="width" val="10" />
+      <a name="value" val="0x3" />
+    </comp>
+    <wire from="(940,210)" to="(970,210)" />
+    <comp lib="0" name="Constant" loc="(990,150)">
+      <a name="width" val="10" />
+      <a name="value" val="0x0" />
+    </comp>
+    <wire from="(990,150)" to="(990,180)" />
+    <comp lib="0" name="Bit Extender" loc="(1100,200)">
+      <a name="in_width" val="10" />
+      <a name="out_width" val="8" />
+      <a name="type" val="zero" />
+    </comp>
+    <wire from="(1010,200)" to="(1060,200)" />
+    <comp lib="0" name="Pin" loc="(1160,200)">
+      <a name="label" val="Gray" />
+      <a name="width" val="8" />
+      <a name="output" val="true" />
+      <a name="facing" val="west" />
+      <a name="labelloc" val="north" />
+    </comp>
+    <wire from="(1100,200)" to="(1160,200)" />
+    <comp lib="0" name="Constant" loc="(650,140)">
+      <a name="width" val="1" />
+      <a name="value" val="0x0" />
+    </comp>
+    <comp lib="0" name="Constant" loc="(810,180)">
+      <a name="width" val="1" />
+      <a name="value" val="0x0" />
+    </comp>
+  </circuit>
+</project>

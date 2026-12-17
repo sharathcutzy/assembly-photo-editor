@@ -1,0 +1,26 @@
+ASSEMBLY PHOTO EDITOR v4
+RV College of Engineering | CS234AI
+
+Extract the ZIP and run app\AssemblyPhotoEditor.exe on 64-bit Windows.
+Keep SDL2.dll beside the EXE.
+
+1. Open app\Mountain-Lake.bmp.
+2. In Looks, apply Vintage. One Undo reverses the complete look. Try Redo.
+3. Click Select area and draw a box around the lake in the edited pane.
+4. In Effects, apply Blur, Sharpen or Auto contrast to that box.
+5. Try Edge detection or Emboss, then Undo to restore the preceding pixels.
+6. Use Crop selection, Undo and Redo. Save BMP to a new file.
+
+The eight original NASM filters remain in Filters. Transform provides rotate,
+flip, center crop and resize. View provides zoom, pan, comparison and a histogram.
+
+The source folder contains build scripts, C and NASM sources and tests.
+Read source\README.md to rebuild and reproduce all four release workflows.
+
+The logisim folder contains PixelCore.circ and ImageDemo.circ for the hardware
+demo, Python conversion scripts and actual simulation evidence. Its README
+gives Java21 and Logisim-evolution5.1.0 setup and test commands. Open the circuit
+in Logisim to trace grayscale and inversion through the logic components.
+
+The course folder contains the abstract, updated report, slides and test evidence.
+

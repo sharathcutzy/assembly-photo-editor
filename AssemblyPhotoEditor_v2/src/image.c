@@ -1,0 +1,299 @@
+#include "image.h"
+
+#include <limits.h>
+#include <string.h>
+
+extern void grayscale_row(Uint8 *rgb, int pixels, int setting);
+extern void invert_row(Uint8 *rgb, int pixels, int setting);
+extern void brightness_row(Uint8 *rgb, int pixels, int offset);
+extern void contrast_row(Uint8 *rgb, int pixels, int percent);
+extern void sepia_row(Uint8 *rgb, int pixels, int setting);
+extern void threshold_row(Uint8 *rgb, int pixels, int level);
+extern void saturation_row(Uint8 *rgb, int pixels, int percent);
+extern void posterize_row(Uint8 *rgb, int pixels, int bits);
+
+typedef void (*RowFilter)(Uint8 *rgb, int pixels, int setting);
+
+static const RowFilter row_filters[FILTER_COUNT] = {
+    grayscale_row, invert_row, brightness_row, contrast_row,
+    sepia_row, threshold_row, saturation_row, posterize_row
+};
+
+Setting filter_setting(Filter filter)
+{
+    static const Setting settings[FILTER_COUNT] = {
+        [FILTER_BRIGHTNESS] = {-255, 255, 0, 5},
+        [FILTER_CONTRAST] = {0, 200, 100, 5},
+        [FILTER_THRESHOLD] = {0, 255, 128, 5},
+        [FILTER_SATURATION] = {0, 200, 100, 5},
+        [FILTER_POSTERIZE] = {1, 8, 3, 1},
+    };
+    return (filter >= 0 && filter < FILTER_COUNT) ? settings[filter] : (Setting){0};
+}
+
+Setting transform_setting(Transform transform)
+{
+    if (transform == CENTER_CROP) {
+        return (Setting){10, 100, 80, 5};
+    }
+    return transform == RESIZE ? (Setting){10, 250, 75, 5} : (Setting){0};
+}
+
+static bool fail(const char *message)
+{
+    SDL_SetError("%s", message);
+    return false;
+}
+
+static size_t surface_bytes(const SDL_Surface *surface)
+{
+    return (size_t)surface->pitch * surface->h;
+}
+
+static void release_frame(Image *image, unsigned index)
+{
+    SDL_Surface *surface = image->frames[index].surface;
+    image->history_bytes -= surface_bytes(surface);
+    SDL_FreeSurface(surface);
+    image->frames[index] = (ImageFrame){0};
+}
+
+static void select_frame(Image *image, unsigned index)
+{
+    image->cursor = index;
+    image->working = image->frames[index].surface;
+    image->edits = image->frames[index].edits;
+}
+
+static void drop_oldest(Image *image)
+{
+    release_frame(image, 0);
+    --image->count;
+    memmove(image->frames, image->frames + 1, image->count * sizeof(image->frames[0]));
+    image->frames[image->count] = (ImageFrame){0};
+}
+
+static void commit(Image *image, SDL_Surface *surface, Uint64 revision, unsigned edits)
+{
+    // Retain up to 16 prior images and bound the storage for ordinary photos.
+    // A large image can use the budget itself, but its most recent undo survives.
+    const size_t budget = (size_t)128 * 1024 * 1024;
+    while (image->count > image->cursor + 1) {
+        release_frame(image, --image->count);
+    }
+    const size_t bytes = surface_bytes(surface);
+    while (image->count == IMAGE_HISTORY_LIMIT ||
+           (image->count > 1 && (bytes >= budget || image->history_bytes > budget - bytes))) {
+        drop_oldest(image);
+    }
+    image->frames[image->count] = (ImageFrame){surface, revision, edits};
+    image->history_bytes += bytes;
+    select_frame(image, image->count++);
+}
+
+void image_clear(Image *image)
+{
+    for (unsigned i = 0; i < image->count; ++i) {
+        release_frame(image, i);
+    }
+    SDL_FreeSurface(image->original);
+    *image = (Image){0};
+}
+
+bool image_load(Image *image, const char *path)
+{
+    SDL_Surface *decoded = SDL_LoadBMP(path);
+    if (!decoded) {
+        return false;
+    }
+    if (decoded->w <= 0 || decoded->h <= 0 || decoded->w > INT_MAX / 3) {
+        SDL_FreeSurface(decoded);
+        return fail("Invalid BMP dimensions");
+    }
+    Image next = {0};
+    next.original = SDL_ConvertSurfaceFormat(decoded, SDL_PIXELFORMAT_RGB24, 0);
+    SDL_FreeSurface(decoded);
+    if (!next.original) {
+        return false;
+    }
+    SDL_Surface *working = SDL_ConvertSurfaceFormat(next.original, SDL_PIXELFORMAT_RGB24, 0);
+    if (!working) {
+        image_clear(&next);
+        return false;
+    }
+    commit(&next, working, 0, 0);
+    image_clear(image);
+    *image = next;
+    return true;
+}
+
+bool image_save(const Image *image, const char *path)
+{
+    if (!image->working) {
+        return fail("Open a BMP before saving");
+    }
+    return SDL_SaveBMP(image->working, path) == 0;
+}
+
+bool image_apply(Image *image, Filter filter, int setting)
+{
+    if (!image->working) {
+        return fail("Open a BMP before applying a filter");
+    }
+    Setting limits = filter_setting(filter);
+    if (filter < 0 || filter >= FILTER_COUNT || setting < limits.min || setting > limits.max) {
+        return fail("Filter setting is out of range");
+    }
+    SDL_Surface *surface = SDL_ConvertSurfaceFormat(image->working, SDL_PIXELFORMAT_RGB24, 0);
+    if (!surface) {
+        return false;
+    }
+    if (SDL_LockSurface(surface) < 0) {
+        SDL_FreeSurface(surface);
+        return false;
+    }
+    for (int y = 0; y < surface->h; ++y) {
+        Uint8 *row = (Uint8 *)surface->pixels + (size_t)y * surface->pitch;
+        row_filters[filter](row, surface->w, setting);
+    }
+    SDL_UnlockSurface(surface);
+    commit(image, surface, ++image->next_revision, image->edits + 1);
+    return true;
+}
+
+bool image_reset(Image *image)
+{
+    if (!image->original) {
+        return fail("Open a BMP before resetting");
+    }
+    SDL_Surface *reset = SDL_ConvertSurfaceFormat(image->original, SDL_PIXELFORMAT_RGB24, 0);
+    if (!reset) {
+        return false;
+    }
+    commit(image, reset, 0, 0);
+    return true;
+}
+
+bool image_can_undo(const Image *image)
+{
+    return image->count && image->cursor > 0;
+}
+
+bool image_can_redo(const Image *image)
+{
+    return image->count && image->cursor + 1 < image->count;
+}
+
+bool image_undo(Image *image)
+{
+    if (!image_can_undo(image)) {
+        return false;
+    }
+    select_frame(image, image->cursor - 1);
+    return true;
+}
+
+bool image_redo(Image *image)
+{
+    if (!image_can_redo(image)) {
+        return false;
+    }
+    select_frame(image, image->cursor + 1);
+    return true;
+}
+
+bool image_is_dirty(const Image *image)
+{
+    return image->count && image->frames[image->cursor].revision != image->saved_revision;
+}
+
+void image_mark_saved(Image *image)
+{
+    if (image->count) {
+        image->saved_revision = image->frames[image->cursor].revision;
+    }
+}
+
+static void source_coordinates(Transform t, int x, int y, int w, int h,
+                               int out_w, int out_h, int *source_x, int *source_y)
+{
+    switch (t) {
+    case ROTATE_LEFT:
+        *source_x = w - 1 - y;
+        *source_y = x;
+        break;
+    case ROTATE_RIGHT:
+        *source_x = y;
+        *source_y = h - 1 - x;
+        break;
+    case FLIP_HORIZONTAL:
+        *source_x = w - 1 - x;
+        *source_y = y;
+        break;
+    case FLIP_VERTICAL:
+        *source_x = x;
+        *source_y = h - 1 - y;
+        break;
+    case CENTER_CROP:
+        *source_x = x + (w - out_w) / 2;
+        *source_y = y + (h - out_h) / 2;
+        break;
+    case RESIZE:
+        *source_x = (int)(((Sint64)2 * x + 1) * w / (2LL * out_w));
+        *source_y = (int)(((Sint64)2 * y + 1) * h / (2LL * out_h));
+        break;
+    case TRANSFORM_COUNT:
+        break;
+    }
+}
+
+bool image_transform(Image *image, Transform t, int percent)
+{
+    if (!image->working) {
+        return fail("Open a BMP before transforming it");
+    }
+    Setting limits = transform_setting(t);
+    if (t < 0 || t >= TRANSFORM_COUNT || percent < limits.min || percent > limits.max) {
+        return fail("Transform setting is out of range");
+    }
+    SDL_Surface *source = image->working;
+    int out_w = source->w, out_h = source->h;
+    if (t == ROTATE_LEFT || t == ROTATE_RIGHT) {
+        out_w = source->h;
+        out_h = source->w;
+    } else if (t == RESIZE || t == CENTER_CROP) {
+        Sint64 w = ((Sint64)source->w * percent + 50) / 100;
+        Sint64 h = ((Sint64)source->h * percent + 50) / 100;
+        if (w > INT_MAX / 3 || h > INT_MAX || w * h > INT_MAX / 3) {
+            return fail("The requested dimensions are too large");
+        }
+        out_w = (int)SDL_max(1, w);
+        out_h = (int)SDL_max(1, h);
+    }
+    SDL_Surface *next = SDL_CreateRGBSurfaceWithFormat(0, out_w, out_h, 24, SDL_PIXELFORMAT_RGB24);
+    if (!next) {
+        return false;
+    }
+    if (SDL_LockSurface(source) < 0) {
+        SDL_FreeSurface(next);
+        return false;
+    }
+    if (SDL_LockSurface(next) < 0) {
+        SDL_UnlockSurface(source);
+        SDL_FreeSurface(next);
+        return false;
+    }
+    for (int y = 0; y < out_h; ++y) {
+        Uint8 *out = (Uint8 *)next->pixels + (size_t)y * next->pitch;
+        for (int x = 0; x < out_w; ++x) {
+            int sx = 0, sy = 0;
+            source_coordinates(t, x, y, source->w, source->h, out_w, out_h, &sx, &sy);
+            const Uint8 *in = (const Uint8 *)source->pixels + (size_t)sy * source->pitch + (size_t)sx * 3;
+            memcpy(out + (size_t)x * 3, in, 3);
+        }
+    }
+    SDL_UnlockSurface(next);
+    SDL_UnlockSurface(source);
+    commit(image, next, ++image->next_revision, image->edits + 1);
+    return true;
+}

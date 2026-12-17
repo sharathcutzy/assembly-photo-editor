@@ -1,0 +1,62 @@
+PASS  Reject editing and saving before an image is open
+PASS  Open 3 x 2 BMP with expected RGB order and row orientation
+PASS  Odd-width input exercises row padding
+PASS  Invert every channel on both rows
+PASS  Grayscale averages RGB and truncates the remainder
+PASS  Positive brightness clips at 255
+PASS  Negative brightness clips at 0
+PASS  Double contrast clips and preserves midpoint 128
+PASS  Contrast at 100 percent preserves all fixture pixels
+PASS  Zero contrast maps every channel to 128
+PASS  Two inversion passes restore every fixture pixel
+PASS  Reject invalid settings without changing the image
+PASS  Grayscale then brightness apply in order to the working image
+PASS  Export edited file and reopen with exact expected pixels
+PASS  Reopening the original file restores its pixels and starts a new session
+PASS  Invalid BMP leaves the active edit intact
+PASS  Failed save leaves the active edit usable
+PASS  Reset restores original pixels and clears the edit count
+PASS  Brightness matches C for all 256 values at all 511 offsets
+PASS  Contrast matches C for all 256 values at all 201 factors
+PASS  Sepia integer matrix matches independent RGB output
+PASS  Threshold at 0 yields white
+PASS  Threshold equality maps to white
+PASS  Threshold at 255 yields black for non-white pixels
+PASS  Zero saturation equals grayscale
+PASS  Saturation at 100 percent preserves the image
+PASS  Double saturation matches C and clamps
+PASS  One bit of posterization produces two channel levels
+PASS  Three bits of posterization produce eight levels
+PASS  Eight-bit posterization is the identity
+PASS  Counterclockwise rotation preserves all pixels at the correct coordinates
+PASS  Clockwise rotation swaps dimensions and preserves pixel order
+PASS  Horizontal flip reflects each row
+PASS  Vertical flip reflects row order
+PASS  Center crop selects the intended pixel from an asymmetric image
+PASS  Nearest-neighbor resize preserves the source pixel blocks
+PASS  Undo and redo restore pixels, dimensions and dirty state
+PASS  Undo returns directly to the saved revision
+PASS  Applying a new edit after undo discards the redo branch
+PASS  Reset is reversible even after a dimension change
+PASS  Invalid geometry leaves history and pixels available
+PASS  Bounded history evicts old edits while preserving original pixels
+PASS  Opening a new image clears edit history
+PASS  Selected grayscale
+PASS  Selected invert
+PASS  Selected brightness
+PASS  Selected contrast
+PASS  Selected sepia
+PASS  Selected threshold
+PASS  Selected saturation
+PASS  Selected posterize
+PASS  Selection alone leaves edit history and saved state intact
+PASS  Invalid or empty bounds preserve the active selection
+PASS  Crop copies an off-center column exactly and clears its outline
+PASS  Undo crop restores pixels, exact rectangle and saved revision
+PASS  Redo crop restores cropped dimensions and selection state
+PASS  Clear selection restores whole-image filtering on a new history branch
+PASS  A one-pixel selection at the bottom right exports the correct pixel
+PASS  Geometry clears stale bounds and undo recovers the previous rectangle
+PASS  Opening another BMP starts without a selection
+
+60 passed, 0 failed

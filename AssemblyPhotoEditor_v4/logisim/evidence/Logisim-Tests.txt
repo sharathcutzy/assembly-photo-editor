@@ -1,0 +1,12 @@
+Logisim-evolution v5.1.0
+https://github.com/logisim-evolution/
+main/c3bffb41 (2026-11-26T17:27:31+0100)
+OpenJDK 64-Bit Server VM v21.0.13.1 (Eclipse Adoptium)
+
+JAR SHA-256 1f5916bebb792600236127d8de3470ef5fbb1a58b669843e63f4b52a16df48f5
+
+PASS  4,870 RGB test vectors matched all inversion and grayscale outputs
+PASS  BMP input loaded into three ROMs and simulated over 4,096 addresses
+PASS  All 2,560 inverted pixels matched independent byte inversion
+PASS  All 2,560 grayscale pixels matched integer RGB mean
+PASS  Both 64 x 40 BMP exports reopened with exact simulated pixels

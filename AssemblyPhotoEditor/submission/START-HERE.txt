@@ -1,0 +1,18 @@
+ASSEMBLY PHOTO EDITOR
+RV College of Engineering | CS234AI experiential learning
+
+1. Extract the entire ZIP.
+2. Run app\AssemblyPhotoEditor.exe on 64-bit Windows.
+3. Open app\Mountain-Lake.bmp. Select Grayscale and click Apply filter.
+4. Select Brightness, set it to +35 levels and click Apply filter again.
+5. Save a new BMP. Open the exported file to verify the edit.
+
+The app folder holds the runnable program, SDL2 runtime, sample BMP and
+SDL2 license. Leave the DLL next to the program.
+
+The source folder contains the C and NASM source, build scripts, sample
+image, and automated tests. See source\README.md for build instructions.
+
+The course folder contains the abstract, report, PowerPoint slides and
+test evidence. Reviewer evidence includes the actual SDL preview frame,
+an exported BMP, the test results and the executable's SHA-256 hash.

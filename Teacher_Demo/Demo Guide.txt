@@ -1,0 +1,30 @@
+ASSEMBLY PHOTO EDITOR    /    LIVE DEMO    /    CS234AI
+
+Run Start Demo.cmd on this machine. It opens the block diagram, slides
+and original lake image. Use Alt+Tab to switch between them.
+
+1. Show the original and the working copy.
+   "Each colour channel takes one byte. We can change those bytes in
+   x86-64 assembly and immediately see the result."
+
+2. Choose Select area and drag over the lake in the right preview.
+   Click Sepia, then Filter selected area. Select Brightness, move
+   the slider slightly right, then apply it to the same rectangle.
+   Point out that the sky outside the rectangle has stayed the same.
+
+3. Click Crop selection. Press Ctrl+Z to restore the full image AND
+   the selection. Press Ctrl+Y to redo the crop. Save to a new BMP
+   in this folder. Open that BMP to show the exported pixels.
+
+4. Open Pixel circuit.png. Run "Run Logisim Test.cmd" for a live check
+   of PixelCore.circ. The four rows show the input and expected output.
+   "For RGB (90, 150, 60), flipping each byte gives (165, 105, 195).
+   The sum is 300, so the mean is 100. The largest sum is 765 and
+   needs 10 bits." Show Logisim results.png for the full image.
+
+The circuit models inversion and grayscale. The Windows app handles
+the interface and edit history. The v4 evidence covers 85 software
+checks and 4,870 Logisim inputs. The quick demo runs four of them.
+
+If you are short on time, show Editor replay.gif for the effects demo.
+Keep this folder next to AssemblyPhotoEditor_v4 and build.

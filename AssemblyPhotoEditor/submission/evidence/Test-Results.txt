@@ -1,0 +1,40 @@
+ASSEMBLY PHOTO EDITOR — RELEASE TEST EVIDENCE
+8 December 2026 | Windows x64, OS build 26300
+GCC 15.2.0 / NASM 3.02 / SDL2 2.32.10
+
+Core checks from build.ps1 -Test
+PASS  Reject editing and saving before an image is open
+PASS  Open 3 x 2 BMP with expected RGB order and row orientation
+PASS  Odd-width input exercises row padding
+PASS  Invert every channel on both rows
+PASS  Grayscale averages RGB and truncates the remainder
+PASS  Positive brightness clips at 255
+PASS  Negative brightness clips at 0
+PASS  Double contrast clips and preserves midpoint 128
+PASS  Contrast at 100 percent preserves all fixture pixels
+PASS  Zero contrast maps every channel to 128
+PASS  Two inversion passes restore every fixture pixel
+PASS  Reject invalid settings without changing the image
+PASS  Grayscale then brightness apply in order to the working image
+PASS  Export edited file and reopen with exact expected pixels
+PASS  Reopening the original file restores its pixels and starts a new session
+PASS  Invalid BMP leaves the active edit intact
+PASS  Failed save leaves the active edit usable
+PASS  Reset restores original pixels and clears the edit count
+PASS  Brightness matches C for all 256 values at all 511 offsets
+PASS  Contrast matches C for all 256 values at all 201 factors
+20 passed, 0 failed
+
+Release check
+PASS  Executable launched from a fresh folder with system-only PATH
+PASS  Loaded the bundled 801 x 501 BMP and applied grayscale then brightness +35
+PASS  SDL2 rendered both panes, saved the BMP, and reopened with exact pixels
+PASS  An independent Python reference matched all 401,301 exported pixels
+PASS  Captured the real 1180 x 714 SDL frame
+
+The automated run supplies file paths directly to the editor.
+
+AssemblyPhotoEditor.exe SHA-256
+b7a56050ea87f51c6c584f3a2291fc4bc38f47639773906f5b784e245089310b
+SDL2.dll SHA-256
+53e8fa7e9ed43c30bd650c39396f0d9d2067d2fff0b926c9433b75202592e4aa

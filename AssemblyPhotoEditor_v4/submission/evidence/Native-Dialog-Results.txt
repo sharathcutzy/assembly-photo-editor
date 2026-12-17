@@ -1,0 +1,13 @@
+Assembly Photo Editor v4 native Windows GUI check
+10 December 2026 | Windows x64
+
+PASS  Launched build/AssemblyPhotoEditor.exe through its normal GUI entry point.
+PASS  Used native Open BMP dialog to load the absolute sample path.
+PASS  Chose Looks > Monochrome and clicked Apply look.
+PASS  Used native Save BMP dialog to save a new Native-Dialog-Export.bmp.
+PASS  Used native Open BMP dialog to reopen that export; both panes displayed it at 801 x 501 with zero edits.
+PASS  An independent Pillow check matched all 401,301 pixels against grayscale followed by contrast 125 percent with signed truncation toward zero.
+PASS  Closed the v4 test app with its normal window close button.
+
+Saved export SHA-256
+a01fb13d41bcc5e568a65f456f9d1a6a801f1fa89ecdf71b37f513d10946f1fe

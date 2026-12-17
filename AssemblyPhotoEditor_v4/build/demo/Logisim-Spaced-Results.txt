@@ -1,0 +1,8 @@
+Loading test vector �D:\adldel\AssemblyPhotoEditor_v4\build\demo/Logisim-Demo-Vectors.txt��
+Running 4 vectors�
+1 
+2 
+3 
+4 
+
+Passed: 4, Failed: 0

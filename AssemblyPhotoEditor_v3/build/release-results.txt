@@ -1,0 +1,8 @@
+PASS  Grayscale followed by brightness +35 matched all 401,301 exported pixels
+PASS  Saved SDL preview frame at 1240 x 750
+PASS  Advanced export matched all 225,976 pixels at 601 x 376
+PASS  Captured comparison wipe, histogram and pixel inspector from the editor
+PASS  Selected sepia and brightness matched all 401,301 image pixels
+PASS  Exact off-center crop matched all 93,412 pixels at 484 x 193
+PASS  Both legacy BMP exports match their v2 release hashes
+PASS  All three release workflows ran with a Windows system-only PATH
