@@ -20,6 +20,6 @@ The local Java runtime and Logisim JAR are separate dependencies. Follow the Log
 
 ## Course materials
 
-[Abstract](Assembly_Photo_Editor_Abstract.pdf) · [Block diagram](Assembly_Photo_Editor_Block_Diagram.pdf) · [Report](AssemblyPhotoEditor_v4/submission/Project-Report.pdf) · [Evaluation slides](AssemblyPhotoEditor_v4/submission/Evaluation-Slides.pptx)
+[EL poster](Assembly_Photo_Editor_EL_Poster.pdf) · [Abstract](Assembly_Photo_Editor_Abstract.pdf) · [Block diagram](Assembly_Photo_Editor_Block_Diagram.pdf) · [Report](AssemblyPhotoEditor_v4/submission/Project-Report.pdf) · [Evaluation slides](AssemblyPhotoEditor_v4/submission/Evaluation-Slides.pptx)
 
 Earlier versions remain in [v1](AssemblyPhotoEditor/), [v2](AssemblyPhotoEditor_v2/) and [v3](AssemblyPhotoEditor_v3/). Each version has a submission ZIP in the repository root.
